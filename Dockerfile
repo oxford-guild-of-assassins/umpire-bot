@@ -1,5 +1,5 @@
 FROM python:3
-FROM gorialis/discord.py:minimal
+FROM gorialis/discord.py:alpine-minimal
 
 RUN mkdir -p /usr/src/bot
 WORKDIR /usr/src/bot
