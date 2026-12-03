@@ -161,16 +161,6 @@ with sqlite3.connect(db_path) as db_conn:
             sched_rowid = db_cursor.lastrowid
             await ctx.send(f"Scheduled assignment of <@&{sched_role.id}> for {str(sched_datetime)}\n-# [Event ID {sched_rowid}]", view=CancelButton(sched_rowid))
             db_conn.commit()
-    
-    @bot.command(name='sync')
-    @commands.has_role("Cabal")
-    async def sync_commands(ctx):
-        """ Sync commands with discord (no reason to use unless you're webmaster and added a new command) """
-        try:
-            await bot.tree.sync()
-            await ctx.send('Command tree synced.')
-        except:
-            await ctx.send("Error: Cannot sync")
 
     @tasks.loop(seconds=10)
     async def read_schedule():
